@@ -1,2 +1,3 @@
 User-agent: *
 Disallow:
+# Preview crawlers can read the noindex response. Advertise the sitemap after production release.

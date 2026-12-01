@@ -25,5 +25,19 @@
 ## 正式上线前
 
 - 验收获准公开的联系方式、素材、工艺说明与供货范围。
-- 在 Pages 验证 `formvoya.com` 自定义域和 HTTPS。
-- 取得发布批准后，在正式分支设置 canonical 和 sitemap，移除该分支的预览 noindex，并验证正式域响应。预览分支继续保留禁止索引。
+- 取得发布批准后，先将仍带 noindex 的 V3 部署到生产分支。确认生产部署为 V3，再在 Pages 的 Custom domains 添加根域 `formvoya.com`，核对向导所列的 DNS 变更，等待 HTTPS 生效。
+- 首页 canonical、Open Graph URL、结构化数据和 `sitemap.xml` 已统一指向 `https://formvoya.com/`。在正式域的首页和站点地图都返回 HTTP 200 后，仅在生产分支移除首页的 robots 元标签和 `_headers` 的全站预览 `X-Robots-Tag`，保留 404 页自己的 noindex。
+- 在生产分支的 `robots.txt` 增加 `Sitemap: https://formvoya.com/sitemap.xml`。再次检查正式页可索引、站点地图可访问、根域和 `www` 的 HTTP/HTTPS 跳转正确。预览分支继续保留禁止索引。
+
+### 域名跳转配置
+
+根域 HTTPS 生效后，在 Cloudflare DNS 为 `www` 添加代理 A 记录 `192.0.2.1`，并启用以下 Single Redirect。该地址只用于接收 Cloudflare 边缘跳转。若届时已有 `www` 记录，先核对现有用途。
+
+```text
+Match  (http.host eq "www.formvoya.com") or (http.host eq "formvoya.com" and not ssl)
+Target concat("https://formvoya.com", http.request.uri.path)
+Code   301
+Preserve query string  On
+```
+
+验收时用 HTTP 根域及 HTTP、HTTPS 的 `www` 访问 `/sitemap.xml?check=1`，三者应跳转到同一 HTTPS 根域路径并保留查询参数。
