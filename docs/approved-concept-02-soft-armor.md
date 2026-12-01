@@ -1,0 +1,4 @@
+# Approved concept 02 — Soft Armor
+Owner approved 2026-12-01: “这个也可以拍板。那继续下一个吧。”
+Approved asset: generation e153b361-e71f-4cf0-96fc-aa40e007b2ae, a_crisp_highly_detailed_close_up_product_style_ph.png (silver-tone and burgundy heart charm on charcoal canvas bag in natural window light).
+Use as a design concept for contemporary youth accessories, not an actual sample. Manufacturing target: integrated relief alloy body, colored fill and standard attachment hardware; validate safe edge radii (render has pointed tips), mold release, weight, finish and fill before production. No electronics or multi-part mechanisms. Preserve approved Bukhara Garden and V3 visual layout. Image upload pending; no production or indexing change.
