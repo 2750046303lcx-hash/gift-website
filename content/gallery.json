@@ -1,0 +1,80 @@
+{
+  "hero": {
+    "status": "placeholder",
+    "image": {
+      "src": "assets/hero.svg",
+      "alt": "Illustrative design placeholder: hero",
+      "width": 640,
+      "height": 520
+    }
+  },
+  "exhibitions": [
+    {
+      "category": "01 / CULTURAL OBJECTS",
+      "title": "Culture, reimagined.",
+      "tone": "culture",
+      "status": "placeholder",
+      "image": {"src": "assets/culture.svg", "alt": "Illustrative design placeholder: culture", "width": 640, "height": 520}
+    },
+    {
+      "category": "02 / PRECISION & DESIGN",
+      "title": "Forms of tomorrow.",
+      "tone": "future",
+      "status": "placeholder",
+      "image": {"src": "assets/precision.svg", "alt": "Illustrative design placeholder: precision", "width": 640, "height": 520}
+    },
+    {
+      "category": "03 / ART & LIVING",
+      "title": "Art in everyday life.",
+      "tone": "living",
+      "status": "placeholder",
+      "image": {"src": "assets/living.svg", "alt": "Illustrative design placeholder: living", "width": 640, "height": 520}
+    },
+    {
+      "category": "04 / BRAND & AWARDS",
+      "title": "A symbol of distinction.",
+      "tone": "brand",
+      "status": "placeholder",
+      "image": {"src": "assets/brand.svg", "alt": "Illustrative design placeholder: brand", "width": 640, "height": 520}
+    },
+    {
+      "category": "05 / COLLECTIBLES",
+      "title": "Collect the unexpected.",
+      "tone": "collect",
+      "status": "placeholder",
+      "image": {"src": "assets/collectibles.svg", "alt": "Illustrative design placeholder: collectibles", "width": 640, "height": 520}
+    },
+    {
+      "category": "06 / FUNCTIONAL OBJECTS",
+      "title": "Form meets function.",
+      "tone": "function",
+      "status": "placeholder",
+      "image": {"src": "assets/function.svg", "alt": "Illustrative design placeholder: function", "width": 640, "height": 520}
+    }
+  ],
+  "ideas": [
+    {"label": "01 / Culture", "image": {"src": "assets/idea-culture.svg", "alt": "Illustrative design placeholder: idea culture", "width": 640, "height": 520}},
+    {"label": "02 / Precision", "image": {"src": "assets/idea-precision.svg", "alt": "Illustrative design placeholder: idea precision", "width": 640, "height": 520}},
+    {"label": "03 / Identity", "image": {"src": "assets/idea-identity.svg", "alt": "Illustrative design placeholder: idea identity", "width": 640, "height": 520}}
+  ],
+  "craft": [
+    {
+      "title": "Ornament in depth",
+      "description": "Layered metallic ornament and fine openwork.",
+      "image": {"src": "assets/craft-openwork.jpg", "webp": "assets/craft-openwork.webp", "alt": "Actual sample photograph: Ornament in depth", "width": 1014, "height": 983}
+    },
+    {
+      "title": "Colour & line",
+      "description": "Coloured surfaces and intricate metallic outlines.",
+      "image": {"src": "assets/craft-colour.jpg", "webp": "assets/craft-colour.webp", "alt": "Actual sample photograph: Colour & line", "width": 768, "height": 840}
+    },
+    {
+      "title": "Surface & form",
+      "description": "Curves, reflective surfaces and decorative detail.",
+      "image": {"src": "assets/craft-surface.jpg", "webp": "assets/craft-surface.webp", "alt": "Actual sample photograph: Surface & form", "width": 906, "height": 922}
+    }
+  ],
+  "sample": {
+    "image": {"src": "assets/real-sample.jpg", "webp": "assets/real-sample.webp", "alt": "Actual decorative gourd sample", "width": 937, "height": 1250}
+  }
+}
