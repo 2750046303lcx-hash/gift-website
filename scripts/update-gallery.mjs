@@ -1,98 +1,115 @@
-import { readFile, stat, writeFile } from 'node:fs/promises';
+import { lstat, readFile, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+const root = new URL('../',import.meta.url);
+const read = p => readFile(new URL(p,root),'utf8');
+const write = (p,s) => writeFile(new URL(p,root),s);
+const normalizeLineEndings = value => value.replaceAll('\r\n', '\n');
+const g=JSON.parse(await read('content/gallery.json'));
+const c=JSON.parse(await read('content/contact.json'));
+const release = process.argv.includes('--release');
+const check = process.argv.includes('--check');
+const excludedAssets = [
+  'assets/02-stage-icon.webp',
+  'assets/10-real-gourd-openwork.webp',
+  'assets/11-real-gourd-blue.webp',
+  'assets/12-real-gourd-yellow.webp',
+];
+const craftDisclaimer = 'AI-generated technique illustrations, not photographs of our manufacturing or proof of achievable precision. Process and finish availability are confirmed for each project.';
+// This fingerprint covers only the nine reviewed illustrative captions and labels, not production ability.
+const reviewedCraftCopy = 'ca817fc2b6c85c1f17cbf1ebaeeb119b3c9bb8e821af08c737dbd637f1f62bd4';
 
-const siteDirectory = new URL('../', import.meta.url);
-const indexFile = new URL('index.html', siteDirectory);
-const contentFile = new URL('../content/gallery.json', import.meta.url);
-const [originalHtml, contentJson] = await Promise.all([
-  readFile(indexFile, 'utf8'),
-  readFile(contentFile, 'utf8'),
-]);
-const gallery = JSON.parse(contentJson);
-const assetPattern = /^assets\/(?:[a-z0-9][a-z0-9._-]*\/)*[a-z0-9][a-z0-9._-]*\.(svg|webp|avif|jpe?g|png)$/;
-const tones = new Set(['culture', 'future', 'living', 'brand', 'collect', 'function']);
-const labels = {
-  placeholder: 'Concept placeholder',
-  concept: 'Design concept',
-  sample: 'Actual sample photograph',
-};
-
-function text(value, field) {
-  if (typeof value !== 'string' || !value.trim()) {
-    throw new Error(`Provide a value for ${field}.`);
-  }
-  const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-  return value.replace(/[&<>"']/g, (character) => entities[character]);
-}
-
-async function verifyAsset(path) {
-  if (typeof path !== 'string' || !assetPattern.test(path)) {
-    throw new Error(`Expected an image in assets/ with a lowercase, URL-safe filename: ${path}`);
-  }
-  const asset = await stat(new URL(path, siteDirectory)).catch(() => null);
-  if (!asset?.isFile()) {
-    throw new Error(`Image file missing: ${path}`);
+async function exists(asset) {
+  try {
+    await lstat(new URL(asset, root));
+    return true;
+  } catch (error) {
+    if (error.code === 'ENOENT') return false;
+    throw error;
   }
 }
 
-async function renderImage(image, { hero = false } = {}) {
-  const { src, webp, alt, width, height } = image;
-  await verifyAsset(src);
-  if (!Number.isInteger(width) || width < 1 || !Number.isInteger(height) || height < 1) {
-    throw new Error(`Set the original image width and height for ${src}.`);
+async function checkReleaseScope(html, contactCount) {
+  if (c.approved_publication !== true || c.approved_public_contacts !== true || !contactCount) {
+    throw Error('Release blocked: publication approval and approved public contact are required.');
   }
-  const loading = hero ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"';
-  const markup = `<img alt="${text(alt, `${src} alt`)}" ${loading} src="${src}" width="${width}" height="${height}"/>`;
-  if (!webp) return markup;
 
-  if (!webp.endsWith('.webp')) throw new Error(`Expected a WebP alternate for ${src}: ${webp}`);
-  await verifyAsset(webp);
-  return `<picture><source srcset="${webp}" type="image/webp"/>${markup}</picture>`;
-}
-
-function statusLabel(status) {
-  if (!Object.hasOwn(labels, status)) throw new Error(`Unknown gallery status: ${status}`);
-  return labels[status];
-}
-
-function replaceRegion(html, name, contents) {
-  const opening = `<!-- gallery:${name} -->`;
-  const closing = `<!-- /gallery:${name} -->`;
-  const start = html.indexOf(opening);
-  const stop = html.indexOf(closing);
-  if (start < 0 || stop < start || start !== html.lastIndexOf(opening) || stop !== html.lastIndexOf(closing)) {
-    throw new Error(`Expected one pair of gallery markers for ${name} in index.html.`);
+  if (c.approved_image_rights === false) {
+    const gallery = JSON.stringify(g);
+    for (const asset of excludedAssets) {
+      if (gallery.includes(asset) || html.includes(asset) || await exists(asset)) {
+        throw Error('Release blocked: excluded asset remains in the release: ' + asset);
+      }
+    }
+    const concepts = [...g.exhibits, ...g.ideas];
+    if (g.samples.length || concepts.some(item => item.label !== 'AI Design Concept')) {
+      throw Error('Release blocked: the limited release only permits the labelled AI gallery without sample photos.');
+    }
+  } else if (c.approved_image_rights !== true) {
+    throw Error('Release blocked: image rights status is missing.');
   }
-  return `${html.slice(0, start + opening.length)}\n${contents}\n${html.slice(stop)}`;
-}
 
-const heroStatus = gallery.hero.status === 'placeholder'
-  ? 'Illustrative placeholder'
-  : statusLabel(gallery.hero.status);
-const regions = {
-  hero: `${await renderImage(gallery.hero.image, { hero: true })}<span class="artlabel">01 / ${heroStatus}</span>`,
-  exhibits: (await Promise.all(gallery.exhibitions.map(async (item) => {
-    if (!tones.has(item.tone)) throw new Error(`Unknown exhibition tone: ${item.tone}`);
-    return `<article class="exhibit ${item.tone}"><div class="art">${await renderImage(item.image)}<span class="tag">${statusLabel(item.status)}</span></div><div class="itemcopy"><small>${text(item.category, 'exhibition category')}</small><h3>${text(item.title, 'exhibition title')}</h3></div></article>`;
-  }))).join('\n'),
-  exhibitNote: gallery.exhibitions.every((item) => item.status === 'placeholder')
-    ? '<p class="fine">Illustrative concept placeholders, not verified products or production cases. Images can be replaced independently.</p>'
-    : '<p class="fine">Labels distinguish design concepts and temporary illustrations from actual sample photographs.</p>',
-  ideas: (await Promise.all(gallery.ideas.map(async (item) => (
-    `<div class="idea-tile">${await renderImage(item.image)}<span>${text(item.label, 'idea label')}</span></div>`
-  )))).join('\n'),
-  craft: (await Promise.all(gallery.craft.map(async (item) => (
-    `<figure>${await renderImage(item.image)}<figcaption><small>ACTUAL SAMPLE DETAIL</small><h3>${text(item.title, 'craft title')}</h3><p>${text(item.description, 'craft description')}</p></figcaption></figure>`
-  )))).join('\n'),
-  sample: await renderImage(gallery.sample.image),
-};
-const html = Object.entries(regions).reduce((page, [name, contents]) => replaceRegion(page, name, contents), originalHtml);
-
-if (process.argv[2] === '--check') {
-  if (html !== originalHtml) {
-    throw new Error('Gallery markup is out of date. Run: node scripts/update-gallery.mjs');
+  if (c.approved_craft_accuracy === false) {
+    const copy = g.finishes.map(item => [item.label, item.category, item.title, item.description, item.image.alt]);
+    const fingerprint = createHash('sha256').update(JSON.stringify(copy)).digest('hex');
+    const craft = html.match(/<section\b[^>]*\bid="craft"[^>]*>[\s\S]*?<\/section>/i)?.[0] ?? '';
+    if (g.finishes.length !== 9 || fingerprint !== reviewedCraftCopy
+        || !craft.includes(`<p class="fine">${craftDisclaimer}</p>`)) {
+      throw Error('Release blocked: the nine reviewed illustrative craft cards and their disclaimer are required.');
+    }
+  } else if (c.approved_craft_accuracy !== true) {
+    throw Error('Release blocked: craft accuracy status is missing.');
   }
-  console.log('Gallery markup and assets are up to date.');
+}
+const esc=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const seen=new Set();
+async function image(i,hero=false){
+ if(!/^assets\/[a-z0-9][a-z0-9._-]*\.(webp|jpg|jpeg|png|avif|svg)$/.test(i.src)||!i.alt||!Number.isInteger(i.width)||i.width<1||!Number.isInteger(i.height)||i.height<1)throw Error('Invalid image: '+i.src);
+ const path=new URL(i.src,root);if(!(await stat(path)).isFile())throw Error('Missing '+i.src);
+ const hash=createHash('sha256').update(await readFile(path)).digest('hex');if(seen.has(hash))throw Error('Duplicate image: '+i.src);seen.add(hash);
+ return `<img alt="${esc(i.alt)}" ${hero?'class="hero-landscape-image" fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"'} height="${i.height}" src="${i.src}" width="${i.width}"/>`;
+}
+const story=t=>`<p class="story">${esc(t.story)}</p>`;const kicker=t=>`<p class="story-kicker">${esc(t.kicker)}</p>`;
+const wrap=(a,fn)=>Promise.all(a.map(fn)).then(a=>a.join('\n'));
+const region={hero:await image(g.hero,true),exhibits:await wrap(g.exhibits,async t=>`<article class="${esc(t.class.join(' '))}"><div class="art">${await image(t.image)}<span class="tag">${esc(t.label)}</span></div><div class="itemcopy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${kicker(t)}${story(t)}</div></article>`),ideas:await wrap(g.ideas,async t=>`<div class="idea-tile"><div class="idea-photo">${await image(t.image)}<span class="concept-tag">${esc(t.label||"AI Design Concept")}</span></div><span>${esc(t.category)}</span><h3>${esc(t.title)}</h3>${story(t)}</div>`),finishes:await wrap(g.finishes,async t=>`<article class="finish-card"><div class="finish-photo">${await image(t.image)}<span class="finish-label">${esc(t.label)}</span></div><div class="finish-copy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`),samples:await wrap(g.samples,async t=>`<article class="sample-card"><div class="sample-image">${await image(t.image)}</div><div class="sample-copy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${kicker(t)}${story(t)}</div></article>`)};
+const urls=[];let invalid=[];
+const contactSpecs=[
+ ['email',/^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/,'Email',x=>'mailto:'+x,x=>x,'Send an enquiry'],
+ ['whatsapp',/^(?:\+?[1-9]\d{7,14}|https:\/\/wa\.me\/qr\/[A-Za-z0-9]+)$/,'WhatsApp',x=>x.startsWith('https://')?x:'https://wa.me/'+x.replace(/^\+/,''),x=>x.startsWith('https://')?'Chat directly':x,'Open chat'],
+ ['telegram',/^https:\/\/t\.me\/[A-Za-z0-9_]{5,32}\/?$/i,'Telegram',x=>x,x=>'@'+x.split('/').filter(Boolean).at(-1),'Open chat'],
+ ['instagram',/^https:\/\/(?:www\.)?instagram\.com\/[\w.]{1,30}\/?$/i,'Instagram',x=>x,x=>'@'+x.split('/').filter(Boolean).at(-1),'View profile'],
+ ['tiktok',/^https:\/\/(?:www\.)?tiktok\.com\/@[\w.]+\/?$/i,'TikTok',x=>x,x=>x.split('/').filter(Boolean).at(-1),'View profile']
+];
+for(const [key,regex,label,transform,display,action] of contactSpecs){let value=String(c[key]??'').trim();if(key==='whatsapp'&&!value.startsWith('https://'))value=value.replace(/[\s()-]/g,'');if(value&&!regex.test(value))invalid.push(key);else if(value)urls.push({key,label,url:transform(value),display:display(value),action});}
+if(invalid.length)throw Error('Invalid contact: '+invalid.join(', '));
+region.contact=c.approved_public_contacts===true&&urls.length?await wrap(urls,async ({key,label,url,display,action})=>{
+ const q=c.qr_codes?.[key];
+ const qr=q?`<div class="contact-qr">${await image(q)}<span>Scan to connect</span></div>`:'';
+ return `<a class="contact-card" href="${esc(url)}" ${key==='email'?'':'target="_blank" rel="noopener noreferrer"'}><div class="contact-card-copy"><span class="contact-channel">${esc(label)}</span><span class="contact-handle">${esc(display)}</span><span class="contact-action">${esc(action)} <span aria-hidden="true">↗</span></span></div>${qr}</a>`;
+}):'Contact details will be available when the site launches.';
+const original = normalizeLineEndings(await read('index.html'));
+let html = original;
+for(const [name,markup] of Object.entries(region)){const start=`<!-- gallery:${name} -->`,end=`<!-- /gallery:${name} -->`;const a=html.indexOf(start),b=html.indexOf(end);if(a<0||b<a||a!==html.lastIndexOf(start)||b!==html.lastIndexOf(end))throw Error('Bad markers '+name);html=html.slice(0,a+start.length)+'\n'+markup+'\n'+html.slice(b);}
+const robotsMeta = /<meta[^>]*name="robots"[^>]*>/i;
+let headers = '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n';
+let robots = 'User-agent: *\nAllow: /\n';
+if (release) {
+  await checkReleaseScope(html, urls.length);
+  html = html.replace(robotsMeta, '');
+  robots += 'Sitemap: https://formvoya.com/sitemap.xml\n';
 } else {
-  if (html !== originalHtml) await writeFile(indexFile, html);
-  console.log('Generated index.html gallery markup.');
+  const noindex = '<meta name="robots" content="noindex,nofollow">';
+  html = robotsMeta.test(html) ? html.replace(robotsMeta, noindex) : html.replace('<head>', '<head>' + noindex);
+  headers += '  X-Robots-Tag: noindex, nofollow\n';
+  robots += '# Review deployment: noindex is provided by HTML and HTTP headers.\n';
 }
+
+const generated = [['index.html', html], ['_headers', headers], ['robots.txt', robots]];
+if (check) {
+  for (const [file, output] of generated) {
+    const current = file === 'index.html' ? original : normalizeLineEndings(await read(file));
+    if (current !== output) throw Error('Generated file is stale: ' + file);
+  }
+} else {
+  await Promise.all(generated.map(([file, output]) => write(file, output)));
+}
+console.log(`${seen.size} unique images; ${urls.length} configured contact method(s); ${release?'production':'preview'}; ${check?'check passed':'generated'}`);

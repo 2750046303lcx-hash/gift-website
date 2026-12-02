@@ -1,0 +1,25 @@
+{
+  "email": "2750046303lcx@gmail.com",
+  "whatsapp": "https://wa.me/qr/AMBCKJII32XBM1",
+  "instagram": "https://www.instagram.com/j8mtf/",
+  "tiktok": "",
+  "approved_public_contacts": true,
+  "approved_image_rights": false,
+  "approved_craft_accuracy": false,
+  "approved_publication": true,
+  "telegram": "https://t.me/JACKLIU868",
+  "qr_codes": {
+    "whatsapp": {
+      "src": "assets/contact-whatsapp-qr.png",
+      "width": 370,
+      "height": 370,
+      "alt": "Scan to contact FORMVOYA on Whatsapp"
+    },
+    "telegram": {
+      "src": "assets/contact-telegram-qr.png",
+      "width": 330,
+      "height": 330,
+      "alt": "Scan to contact FORMVOYA on Telegram"
+    }
+  }
+}
