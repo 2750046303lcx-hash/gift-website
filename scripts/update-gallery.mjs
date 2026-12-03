@@ -14,7 +14,7 @@ const excludedAssets = [
   'assets/11-real-gourd-blue.webp',
   'assets/12-real-gourd-yellow.webp',
 ];
-const craftDisclaimer = 'AI-generated technique illustrations, not photographs of our manufacturing or proof of achievable precision. Process and finish availability are confirmed for each project.';
+const craftDisclaimer = 'Technique illustrations are visual references, not production photos or examples of achievable precision. Available processes and finishes are confirmed for each project.';
 // This fingerprint covers only the nine reviewed illustrative captions and labels, not production ability.
 const reviewedCraftCopy = 'ca817fc2b6c85c1f17cbf1ebaeeb119b3c9bb8e821af08c737dbd637f1f62bd4';
 
@@ -61,16 +61,18 @@ async function checkReleaseScope(html, contactCount) {
   }
 }
 const esc=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+// Keep source provenance and the reviewed craft fingerprint in the gallery data.
+const publicAlt = alt => alt.replace(/^AI design concept: /, 'Design concept: ').replace(/: AI illustration$/, ': technique illustration');
 const seen=new Set();
 async function image(i,hero=false){
  if(!/^assets\/[a-z0-9][a-z0-9._-]*\.(webp|jpg|jpeg|png|avif|svg)$/.test(i.src)||!i.alt||!Number.isInteger(i.width)||i.width<1||!Number.isInteger(i.height)||i.height<1)throw Error('Invalid image: '+i.src);
  const path=new URL(i.src,root);if(!(await stat(path)).isFile())throw Error('Missing '+i.src);
  const hash=createHash('sha256').update(await readFile(path)).digest('hex');if(seen.has(hash))throw Error('Duplicate image: '+i.src);seen.add(hash);
- return `<img alt="${esc(i.alt)}" ${hero?'class="hero-landscape-image" fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"'} height="${i.height}" src="${i.src}" width="${i.width}"/>`;
+ return `<img alt="${esc(publicAlt(i.alt))}" ${hero?'class="hero-landscape-image" fetchpriority="high" loading="eager"':'loading="lazy" decoding="async"'} height="${i.height}" src="${i.src}" width="${i.width}"/>`;
 }
 const story=t=>`<p class="story">${esc(t.story)}</p>`;const kicker=t=>`<p class="story-kicker">${esc(t.kicker)}</p>`;
 const wrap=(a,fn)=>Promise.all(a.map(fn)).then(a=>a.join('\n'));
-const region={hero:await image(g.hero,true),exhibits:await wrap(g.exhibits,async t=>`<article class="${esc(t.class.join(' '))}"><div class="art">${await image(t.image)}<span class="tag">${esc(t.label)}</span></div><div class="itemcopy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${kicker(t)}${story(t)}</div></article>`),ideas:await wrap(g.ideas,async t=>`<div class="idea-tile"><div class="idea-photo">${await image(t.image)}<span class="concept-tag">${esc(t.label||"AI Design Concept")}</span></div><span>${esc(t.category)}</span><h3>${esc(t.title)}</h3>${story(t)}</div>`),finishes:await wrap(g.finishes,async t=>`<article class="finish-card"><div class="finish-photo">${await image(t.image)}<span class="finish-label">${esc(t.label)}</span></div><div class="finish-copy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`),samples:await wrap(g.samples,async t=>`<article class="sample-card"><div class="sample-image">${await image(t.image)}</div><div class="sample-copy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${kicker(t)}${story(t)}</div></article>`)};
+const region={hero:await image(g.hero,true),exhibits:await wrap(g.exhibits,async t=>`<article class="${esc(t.class.join(' '))}"><div class="art">${await image(t.image)}</div><div class="itemcopy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${kicker(t)}${story(t)}</div></article>`),ideas:await wrap(g.ideas,async t=>`<div class="idea-tile"><div class="idea-photo">${await image(t.image)}</div><span>${esc(t.category)}</span><h3>${esc(t.title)}</h3>${story(t)}</div>`),finishes:await wrap(g.finishes,async t=>`<article class="finish-card"><div class="finish-photo">${await image(t.image)}</div><div class="finish-copy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`),samples:await wrap(g.samples,async t=>`<article class="sample-card"><div class="sample-image">${await image(t.image)}</div><div class="sample-copy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${kicker(t)}${story(t)}</div></article>`)};
 const urls=[];let invalid=[];
 const contactSpecs=[
  ['email',/^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/,'Email',x=>'mailto:'+x,x=>x,'Send an enquiry'],
