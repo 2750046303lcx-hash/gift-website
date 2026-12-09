@@ -272,7 +272,41 @@
       "description": "Directional texture and restrained metallic reflections."
     }
   ],
-  "samples": [],
+  "samples": [
+    {
+      "image": {
+        "src": "assets/12-real-gourd-yellow.webp",
+        "alt": "Photographed ornamental double-gourd object in gold and yellow with colourful decorative detailing",
+        "width": 1536,
+        "height": 2048
+      },
+      "title": "Golden Form",
+      "category": "01 / Ornamental metalwork",
+      "description": "Sculptural form, layered ornament and a rich gold-tone finish."
+    },
+    {
+      "image": {
+        "src": "assets/10-real-gourd-openwork.webp",
+        "alt": "Close-up photograph of intricate gold-tone openwork metal ornament, held with a white cotton glove",
+        "width": 1536,
+        "height": 2048
+      },
+      "title": "Intricate Openwork",
+      "category": "02 / Fine detail",
+      "description": "Fine patterning and sculpted metal details bring depth to the surface."
+    },
+    {
+      "image": {
+        "src": "assets/11-real-gourd-blue.webp",
+        "alt": "Photographed ornamental double-gourd object in violet and gold with multicolour decorative detailing",
+        "width": 1536,
+        "height": 2048
+      },
+      "title": "Violet Form",
+      "category": "03 / Colour & finish",
+      "description": "A deeper palette of violet and gold, with contrasting decorative detail."
+    }
+  ],
   "hero": {
     "src": "assets/hero-alpine-light.webp",
     "alt": "Illustrative alpine landscape with bright blue sky, snow-covered peaks and a clear turquoise lake",
