@@ -76,7 +76,7 @@ const region={hero:await image(g.hero,true),exhibits:await wrap(g.exhibits,async
  if(g.samples.length!==3)throw Error('The approved Selected Works section requires exactly three real sample photographs.');
  const [feature,detail,colour]=g.samples;
  const featureCard=`<article class="works-feature"><div class="works-image">${await image(feature.image,false,true)}</div><div class="works-feature-copy"><span class="works-category">${esc(feature.category)}</span><h3>${esc(feature.title)}</h3><p>${esc(feature.description)}</p></div></article>`;
- const supportCard=async t=>`<article class="works-support-card"><div class="works-image">${await image(t.image)}</div><div class="works-support-copy"><span class="works-category">${esc(t.category)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`;
+ const supportCard=async t=>`<article class="works-support-card"><div class="works-image">${await image(t.image,false,true)}</div><div class="works-support-copy"><span class="works-category">${esc(t.category)}</span><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`;
  return featureCard+`<div class="works-support">${await supportCard(detail)}${await supportCard(colour)}</div>`;
 })()};
 const urls=[];let invalid=[];
