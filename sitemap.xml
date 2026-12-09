@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://formvoya.com/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://formvoya.com/</loc></url>
+  <url><loc>https://formvoya.com/custom-gifts/</loc></url>
+  <url><loc>https://formvoya.com/museum-shop-collectibles/</loc></url>
+  <url><loc>https://formvoya.com/limited-edition-commemoratives/</loc></url>
+</urlset>

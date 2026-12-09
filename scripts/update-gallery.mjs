@@ -8,6 +8,8 @@ const g=JSON.parse(await read('content/gallery.json'));
 const c=JSON.parse(await read('content/contact.json'));
 const release = process.argv.includes('--release');
 const check = process.argv.includes('--check');
+const origin = 'https://formvoya.com';
+const businessPaths = ['custom-gifts/', 'museum-shop-collectibles/', 'limited-edition-commemoratives/'];
 const excludedAssets = [
   'assets/02-stage-icon.webp',
   'assets/10-real-gourd-openwork.webp',
@@ -95,26 +97,50 @@ region.contact=c.approved_public_contacts===true&&urls.length?await wrap(urls,as
  return `<a class="contact-card" href="${esc(url)}" ${key==='email'?'':'target="_blank" rel="noopener noreferrer"'}><div class="contact-card-copy"><span class="contact-channel">${esc(label)}</span><span class="contact-handle">${esc(display)}</span><span class="contact-action">${esc(action)} <span aria-hidden="true">↗</span></span></div>${qr}</a>`;
 }):'Contact details will be available when the site launches.';
 const original = normalizeLineEndings(await read('index.html'));
+const businessPages = await Promise.all(businessPaths.map(async path => {
+  const file = path + 'index.html';
+  const original = normalizeLineEndings(await read(file));
+  return { file, original };
+}));
 let html = original;
 for(const [name,markup] of Object.entries(region)){const start=`<!-- gallery:${name} -->`,end=`<!-- /gallery:${name} -->`;const a=html.indexOf(start),b=html.indexOf(end);if(a<0||b<a||a!==html.lastIndexOf(start)||b!==html.lastIndexOf(end))throw Error('Bad markers '+name);html=html.slice(0,a+start.length)+'\n'+markup+'\n'+html.slice(b);}
 const robotsMeta = /<meta[^>]*name="robots"[^>]*>/i;
+const noindex = '<meta name="robots" content="noindex,nofollow">';
+function setRobotsMeta(page) {
+  if (release) return page.replace(robotsMeta, '');
+  if (robotsMeta.test(page)) return page.replace(robotsMeta, noindex);
+  return page.replace('<head>', '<head>' + noindex);
+}
+
 let headers = '/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n';
 let robots = 'User-agent: *\nAllow: /\n';
 if (release) {
   await checkReleaseScope(html, urls.length);
-  html = html.replace(robotsMeta, '');
-  robots += 'Sitemap: https://formvoya.com/sitemap.xml\n';
+  robots += `Sitemap: ${origin}/sitemap.xml\n`;
 } else {
-  const noindex = '<meta name="robots" content="noindex,nofollow">';
-  html = robotsMeta.test(html) ? html.replace(robotsMeta, noindex) : html.replace('<head>', '<head>' + noindex);
   headers += '  X-Robots-Tag: noindex, nofollow\n';
   robots += '# Review deployment: noindex is provided by HTML and HTTP headers.\n';
 }
 
-const generated = [['index.html', html], ['_headers', headers], ['robots.txt', robots]];
+const sitemapUrls = release ? ['/', ...businessPaths.map(path => '/' + path)] : [];
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...sitemapUrls.map(path => `  <url><loc>${origin}${path}</loc></url>`),
+  '</urlset>',
+  ''
+].join('\n');
+const generated = [
+  ['index.html', setRobotsMeta(html)],
+  ...businessPages.map(({ file, original }) => [file, setRobotsMeta(original)]),
+  ['_headers', headers],
+  ['robots.txt', robots],
+  ['sitemap.xml', sitemap]
+];
 if (check) {
+  const originals = new Map([['index.html', original], ...businessPages.map(page => [page.file, page.original])]);
   for (const [file, output] of generated) {
-    const current = file === 'index.html' ? original : normalizeLineEndings(await read(file));
+    const current = originals.get(file) ?? normalizeLineEndings(await read(file));
     if (current !== output) throw Error('Generated file is stale: ' + file);
   }
 } else {
