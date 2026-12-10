@@ -100,3 +100,104 @@ header.sunlight-header{position:sticky;top:0;background:#073d75f5;color:#fff;bor
 .market-expansion{max-width:100ch;margin-top:22px;font-size:13px;line-height:1.65;color:#5b6069}
 @media(max-width:1000px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.market-section{margin-top:34px;padding-top:30px}.market-grid{grid-template-columns:1fr;gap:10px}.market-card{min-height:0;padding:22px}.market-card h3{margin-top:16px}.market-expansion{font-size:12px}.concept-heading{display:block}.concept-heading p{margin-top:15px}}
+
+
+/* Editorial simplification preview: concise copy, open space, details on demand. */
+.approach-intro{
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+  margin:0 0 42px;padding:18px 0 24px;border-bottom:1px solid #d9d8d4
+}
+.approach-kicker{font-size:10px;letter-spacing:.16em;font-weight:650;color:#72777b}
+.approach-popouts{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 24px}
+.approach-popout,.market-more,.craft-more,.process-details{position:relative}
+.approach-popout summary,.market-more summary,.craft-more summary,.process-details summary{
+  list-style:none;cursor:pointer
+}
+.approach-popout summary::-webkit-details-marker,.market-more summary::-webkit-details-marker,
+.craft-more summary::-webkit-details-marker,.process-details summary::-webkit-details-marker{display:none}
+.approach-popout summary{
+  display:flex;align-items:center;gap:8px;color:#31596c;font-size:12px;font-weight:650;
+  border-bottom:1px solid #a8b7be;padding:5px 0;white-space:nowrap
+}
+.approach-popout summary span,.market-more summary span,.craft-more summary span,.process-details summary span{
+  display:inline-block;transition:transform .2s ease
+}
+.approach-popout[open] summary span,.market-more[open] summary span,.craft-more[open] summary span,.process-details[open] summary span{transform:rotate(45deg)}
+.approach-popover{
+  position:absolute;top:calc(100% + 12px);right:0;z-index:15;width:min(270px,80vw);
+  padding:15px 17px;background:#fbfaf7;color:#3e484d;border:1px solid #deded9;
+  border-radius:10px;box-shadow:0 16px 42px #17232b20;font-size:13px;line-height:1.55
+}
+.market-section{margin-top:32px;padding-top:34px}
+.market-section>.heading{margin-bottom:22px}
+.market-grid{gap:12px}
+.market-card{min-height:205px;padding:21px 19px 19px;border-radius:12px}
+.market-card h3{font-size:clamp(19px,1.65vw,25px);margin:18px 0 9px}
+.market-card p{font-size:12.5px;line-height:1.5;max-width:30ch}
+.market-card a{padding-top:14px}
+.market-more{display:inline-block;margin-top:17px}
+.market-more summary,.craft-more summary,.process-details summary{
+  display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:650;
+  color:#31596c;border-bottom:1px solid #a8b7be;padding:5px 0
+}
+.market-more p{
+  margin-top:10px;max-width:68ch;padding:12px 15px;border:1px solid #deded9;
+  border-radius:9px;background:#fbfaf7;color:#515c62;font-size:12.5px;line-height:1.55
+}
+.concept-heading{margin-bottom:28px}
+.concept-heading p{max-width:290px}
+#works .heading p{max-width:300px}
+.ideas .subline{max-width:62ch;font-size:clamp(16px,1.35vw,18px);line-height:1.55}
+.idea-tile .story{font-size:13px;line-height:1.55}
+.craftstage .heading{align-items:end}
+.craftstage .heading p{max-width:300px;font-size:14px;line-height:1.55}
+.craft-more{display:inline-block;margin:-10px 0 24px}
+.craft-more summary{color:#e2d8c8;border-color:#8e918d}
+.craft-more-copy{
+  position:absolute;top:calc(100% + 12px);left:0;z-index:15;width:min(560px,82vw);
+  padding:16px 18px;border:1px solid #ffffff24;border-radius:10px;
+  background:#30383d;color:#e8e7e2;box-shadow:0 18px 44px #0005
+}
+.craft-more-copy p{max-width:none;color:#e0e1df;font-size:13px;line-height:1.6}
+.finish-grid{gap:13px}
+.finish-card{border-radius:10px}
+.finish-copy{padding:13px 14px 16px}
+.finish-copy h3{font-size:clamp(14px,1.2vw,17px)}
+.finish-copy p{font-size:11.5px;line-height:1.45}
+.finish-copy small{font-size:9px;letter-spacing:.12em}
+.craftstage .fine{max-width:70ch;font-size:10px;line-height:1.5}
+.process-details{margin-top:28px;padding-top:19px;border-top:1px solid #ffffff25;max-width:900px}
+.process-details summary{color:#e2d8c8;border-color:#8e918d;font-size:13px}
+.process-details ol{
+  margin:15px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 30px;max-width:850px;color:#d4d8d9;font-size:12.5px;line-height:1.55
+}
+.process-details li{padding-left:3px}
+.contact p{max-width:42ch}
+@media(max-width:1000px){
+  .market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .finish-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .approach-intro{display:block;margin-bottom:30px;padding:14px 0 20px}
+  .approach-popouts{justify-content:flex-start;gap:8px 18px;margin-top:12px}
+  .approach-popover{position:static;width:min(100%,360px);margin-top:9px}
+  .market-section{margin-top:25px;padding-top:26px}
+  .market-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .market-card{padding:16px 14px;min-height:190px}
+  .market-card h3{font-size:19px;margin:14px 0 8px}
+  .market-card p{font-size:12px}
+  .market-card a{font-size:11px;padding-top:12px}
+  .craft-more-copy{position:static;width:100%;margin-top:10px}
+  .finish-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .finish-copy{padding:10px}
+  .finish-copy h3{font-size:14px}
+  .finish-copy p{font-size:11px}
+  .process-details ol{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:420px){
+  .market-grid{grid-template-columns:1fr}
+  .market-card{min-height:0}
+  .approach-popouts{gap:8px 14px}
+  .approach-popout summary{font-size:11px}
+}
