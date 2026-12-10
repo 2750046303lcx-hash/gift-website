@@ -43,8 +43,8 @@ async function checkReleaseScope(html, contactCount) {
       }
     }
     const concepts = [...g.exhibits, ...g.ideas];
-    if (g.samples.length || concepts.some(item => item.label !== 'AI Design Concept')) {
-      throw Error('Release blocked: the limited release only permits the labelled AI gallery without sample photos.');
+    if (g.samples.length || concepts.some(item => item.label !== 'Design Concept')) {
+      throw Error('Release blocked: the limited release only permits the labelled design-concept gallery without sample photos.');
     }
   } else if (c.approved_image_rights !== true) {
     throw Error('Release blocked: image rights status is missing.');
