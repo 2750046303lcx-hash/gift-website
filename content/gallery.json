@@ -13,8 +13,7 @@
       ],
       "title": "Guardian of the Nile",
       "category": "01 / CULTURAL OBJECTS",
-      "kicker": "Egyptian-inspired / protection & grace",
-      "story": "Inspired by the elegant feline imagery of ancient Egypt, this concept pairs a poised silhouette with blue and gold ornament. A starting point for museum gifts and culturally inspired collections.",
+      "story": "A poised feline silhouette in blue and gold, shaped around the symbolism of ancient Egypt.",
       "label": "Design Concept"
     },
     {
@@ -30,8 +29,7 @@
       ],
       "title": "The Ceremonial Elephant",
       "category": "02 / MYTH & SYMBOL",
-      "kicker": "South Asian-inspired / dignity & good fortune",
-      "story": "An elephant adorned with a miniature pavilion and vivid floral ornament recalls ceremonial splendour. Its generous silhouette lends itself to commemorative collections and gifts celebrating prosperity and strength.",
+      "story": "A ceremonial elephant with a miniature pavilion, carrying symbols of dignity and good fortune.",
       "label": "Design Concept"
     },
     {
@@ -47,8 +45,7 @@
       ],
       "title": "Golden Memory",
       "category": "03 / ART & LIVING",
-      "kicker": "West African-inspired / heritage & identity",
-      "story": "Rhythmic geometry, warm bronze tones and sculptural curves turn a decorative tray into an exploration of cultural memory. The concept invites new interpretations of local patterns and everyday objects.",
+      "story": "Warm bronze, rhythmic geometry and sculptural curves bring cultural memory into a contemporary object.",
       "label": "Design Concept"
     },
     {
@@ -64,8 +61,7 @@
       ],
       "title": "The Last Supper",
       "category": "04 / NARRATIVE ART",
-      "kicker": "Classical art / faith & fellowship",
-      "story": "Inspired by the famous Renaissance composition, this relief concept translates a shared table and a moment of reflection into a decorative object. A direction for heritage, religious and museum-inspired collections.",
+      "story": "A sculptural relief inspired by a shared table, reflection and the language of classical art.",
       "label": "Design Concept"
     },
     {
@@ -81,8 +77,7 @@
       ],
       "title": "The Peacock",
       "category": "05 / COLLECTIBLES",
-      "kicker": "Nature / splendour & confidence",
-      "story": "The peacock’s sweeping fan of feathers becomes a canvas for layered blues, greens and golden outlines. A celebration of colour and the theatrical beauty of the natural world.",
+      "story": "Layered blues, greens and gold turn the peacock’s fan into a sculptural centrepiece.",
       "label": "Design Concept"
     },
     {
@@ -98,8 +93,7 @@
       ],
       "title": "Phoenix in Sunlight",
       "category": "06 / MYTH & SYMBOL",
-      "kicker": "Mythology / renewal & vitality",
-      "story": "An ascending bird with flowing feathers suggests renewal and an enduring spirit. The warm colours and open silhouette offer a direction for celebratory gifts and expressive sculptural collections.",
+      "story": "Flowing feathers and warm colour give the phoenix a sense of renewal and movement.",
       "label": "Design Concept"
     }
   ],
@@ -115,7 +109,7 @@
         "idea-tile"
       ],
       "title": "Worlds in miniature",
-      "story": "Landmarks, mythology and landscapes become small objects that carry a sense of place. Explore a collection tailored to a city, museum or destination.",
+      "story": "Landmarks, myths and landscapes distilled into objects with a sense of place.",
       "category": "01 / Cultural heritage",
       "label": "Design Concept"
     },
@@ -130,8 +124,8 @@
         "idea-tile"
       ],
       "title": "Beyond the summit",
-      "story": "Ridges, snowfields and dramatic peaks express the spirit of exploration. A landscape-inspired object can mark a journey, an achievement or a shared memory.",
-      "category": "03 / Place & memory",
+      "story": "A landscape shaped into a keepsake of journeys, milestones and shared memory.",
+      "category": "02 / Place & memory",
       "label": "Design Concept"
     }
   ],
@@ -149,7 +143,7 @@
       "title": "Cloisonné Enamel",
       "category": "01 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Metal partitions and colour-filled patterns."
+      "description": "Colour held within fine metal partitions."
     },
     {
       "image": {
@@ -164,7 +158,7 @@
       "title": "Filigree & Inlay",
       "category": "02 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Decorative wirework and inlaid accents."
+      "description": "Fine wirework and inset details."
     },
     {
       "image": {
@@ -179,7 +173,7 @@
       "title": "Colour Coating & Lacquer",
       "category": "03 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Colour, sheen and the transitions between coated surfaces and metal."
+      "description": "Colour, gloss and layered surface effects."
     },
     {
       "image": {
@@ -194,7 +188,7 @@
       "title": "Electroplating",
       "category": "04 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Metallic finishes with different visual tones and reflections."
+      "description": "Metallic tones with depth and reflection."
     },
     {
       "image": {
@@ -209,7 +203,7 @@
       "title": "CNC Precision Machining",
       "category": "05 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Shaped details, contours and machined surface patterns."
+      "description": "Precise contours and machined detail."
     },
     {
       "image": {
@@ -224,7 +218,7 @@
       "title": "Alloy Casting",
       "category": "06 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Three-dimensional forms and sculptural relief."
+      "description": "Sculptural forms with dimensional relief."
     },
     {
       "image": {
@@ -239,7 +233,7 @@
       "title": "Metal Polishing",
       "category": "07 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Surface sheen and soft reflections on shaped metal."
+      "description": "Smooth surfaces and controlled sheen."
     },
     {
       "image": {
@@ -254,7 +248,7 @@
       "title": "Engraving & Relief",
       "category": "08 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Engraved lines and raised or recessed ornament."
+      "description": "Raised forms and engraved lines."
     },
     {
       "image": {
@@ -269,7 +263,7 @@
       "title": "Brushed Metal Finish",
       "category": "09 / TECHNIQUE",
       "label": "Technique Reference",
-      "description": "Directional texture and restrained metallic reflections."
+      "description": "Directional grain and soft metallic light."
     }
   ],
   "samples": [
