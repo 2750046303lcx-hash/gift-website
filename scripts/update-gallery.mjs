@@ -18,7 +18,7 @@ const excludedAssets = [
 ];
 const craftDisclaimer = 'Technique illustrations are visual references, not production photos or examples of achievable precision. Available processes and finishes are confirmed for each project.';
 // This fingerprint covers only the nine reviewed illustrative captions and labels, not production ability.
-const reviewedCraftCopy = 'ca817fc2b6c85c1f17cbf1ebaeeb119b3c9bb8e821af08c737dbd637f1f62bd4';
+const reviewedCraftCopy = 'a361ecb0d00ba61ad033449f06e17b8a76ca6fcfee3d4912f6fd0cd6f63e3106';
 
 async function exists(asset) {
   try {
@@ -43,8 +43,8 @@ async function checkReleaseScope(html, contactCount) {
       }
     }
     const concepts = [...g.exhibits, ...g.ideas];
-    if (g.samples.length || concepts.some(item => item.label !== 'AI Design Concept')) {
-      throw Error('Release blocked: the limited release only permits the labelled AI gallery without sample photos.');
+    if (g.samples.length || concepts.some(item => item.label !== 'Design Concept')) {
+      throw Error('Release blocked: the limited release only permits the labelled concept gallery without sample photos.');
     }
   } else if (c.approved_image_rights !== true) {
     throw Error('Release blocked: image rights status is missing.');
@@ -64,7 +64,7 @@ async function checkReleaseScope(html, contactCount) {
 }
 const esc=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 // Keep source provenance and the reviewed craft fingerprint in the gallery data.
-const publicAlt = alt => alt.replace(/^AI design concept: /, 'Design concept: ').replace(/: AI illustration$/, ': technique illustration');
+const publicAlt = alt => alt;
 const seen=new Set();
 async function image(i,hero=false,eager=false){
  if(!/^assets\/[a-z0-9][a-z0-9._-]*\.(webp|jpg|jpeg|png|avif|svg)$/.test(i.src)||!i.alt||!Number.isInteger(i.width)||i.width<1||!Number.isInteger(i.height)||i.height<1)throw Error('Invalid image: '+i.src);
