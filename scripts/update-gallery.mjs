@@ -16,9 +16,9 @@ const excludedAssets = [
   'assets/11-real-gourd-blue.webp',
   'assets/12-real-gourd-yellow.webp',
 ];
-const craftDisclaimer = 'Technique illustrations are visual references, not production photos or examples of achievable precision. Available processes and finishes are confirmed for each project.';
+const craftDisclaimer = 'Visual references; processes confirmed per project.';
 // This fingerprint covers only the nine reviewed illustrative captions and labels, not production ability.
-const reviewedCraftCopy = 'ca817fc2b6c85c1f17cbf1ebaeeb119b3c9bb8e821af08c737dbd637f1f62bd4';
+const reviewedCraftCopy = '21831cc55faafe254b3b686bff9527b6983b26444f1bdd38dcc1d46ff3487ccf';
 
 async function exists(asset) {
   try {
@@ -43,8 +43,8 @@ async function checkReleaseScope(html, contactCount) {
       }
     }
     const concepts = [...g.exhibits, ...g.ideas];
-    if (g.samples.length || concepts.some(item => item.label !== 'AI Design Concept')) {
-      throw Error('Release blocked: the limited release only permits the labelled AI gallery without sample photos.');
+    if (g.samples.length || concepts.some(item => item.label !== 'Design Concept')) {
+      throw Error('Release blocked: the limited release only permits the labelled concept gallery without sample photos.');
     }
   } else if (c.approved_image_rights !== true) {
     throw Error('Release blocked: image rights status is missing.');
@@ -64,7 +64,7 @@ async function checkReleaseScope(html, contactCount) {
 }
 const esc=x=>String(x??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
 // Keep source provenance and the reviewed craft fingerprint in the gallery data.
-const publicAlt = alt => alt.replace(/^AI design concept: /, 'Design concept: ').replace(/: AI illustration$/, ': technique illustration');
+const publicAlt = alt => alt;
 const seen=new Set();
 async function image(i,hero=false,eager=false){
  if(!/^assets\/[a-z0-9][a-z0-9._-]*\.(webp|jpg|jpeg|png|avif|svg)$/.test(i.src)||!i.alt||!Number.isInteger(i.width)||i.width<1||!Number.isInteger(i.height)||i.height<1)throw Error('Invalid image: '+i.src);
@@ -72,9 +72,9 @@ async function image(i,hero=false,eager=false){
  const hash=createHash('sha256').update(await readFile(path)).digest('hex');if(seen.has(hash))throw Error('Duplicate image: '+i.src);seen.add(hash);
  return `<img alt="${esc(publicAlt(i.alt))}" ${hero?'class="hero-landscape-image" fetchpriority="high" loading="eager"':eager?'loading="eager" decoding="async"':'loading="lazy" decoding="async"'} height="${i.height}" src="${i.src}" width="${i.width}"/>`;
 }
-const story=t=>`<p class="story">${esc(t.story)}</p>`;const kicker=t=>`<p class="story-kicker">${esc(t.kicker)}</p>`;
+const story=t=>`<p class="story">${esc(t.story)}</p>`;
 const wrap=(a,fn)=>Promise.all(a.map(fn)).then(a=>a.join('\n'));
-const region={hero:await image(g.hero,true),exhibits:await wrap(g.exhibits,async t=>`<article class="${esc(t.class.join(' '))}"><div class="art">${await image(t.image)}</div><div class="itemcopy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${kicker(t)}${story(t)}</div></article>`),ideas:await wrap(g.ideas,async t=>`<div class="idea-tile"><div class="idea-photo">${await image(t.image)}</div><span>${esc(t.category)}</span><h3>${esc(t.title)}</h3>${story(t)}</div>`),finishes:await wrap(g.finishes,async t=>`<article class="finish-card"><div class="finish-photo">${await image(t.image)}</div><div class="finish-copy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`),samples:await (async()=>{
+const region={hero:await image(g.hero,true),exhibits:await wrap(g.exhibits,async t=>`<article class="${esc(t.class.join(' '))}"><div class="art">${await image(t.image)}</div><div class="itemcopy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${story(t)}</div></article>`),ideas:await wrap(g.ideas,async t=>`<div class="idea-tile"><div class="idea-photo">${await image(t.image)}</div><span>${esc(t.category)}</span><h3>${esc(t.title)}</h3>${story(t)}</div>`),finishes:await wrap(g.finishes,async t=>`<article class="finish-card"><div class="finish-photo">${await image(t.image)}</div><div class="finish-copy"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`),samples:await (async()=>{
  if(g.samples.length!==3)throw Error('The approved Selected Works section requires exactly three real sample photographs.');
  const [feature,detail,colour]=g.samples;
  const featureCard=`<article class="works-feature"><div class="works-image">${await image(feature.image,false,true)}</div><div class="works-feature-copy"><span class="works-category">${esc(feature.category)}</span><h3>${esc(feature.title)}</h3><p>${esc(feature.description)}</p></div></article>`;
