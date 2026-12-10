@@ -3,7 +3,7 @@
     {
       "image": {
         "src": "assets/03-egyptian-cat.webp",
-        "alt": "AI design concept: Egyptian-inspired black cat sculpture",
+        "alt": "Design concept: Egyptian-inspired black cat sculpture",
         "width": 1087,
         "height": 1447
       },
@@ -15,12 +15,12 @@
       "category": "01 / CULTURAL OBJECTS",
       "kicker": "Egyptian-inspired / protection & grace",
       "story": "Inspired by the elegant feline imagery of ancient Egypt, this concept pairs a poised silhouette with blue and gold ornament. A starting point for museum gifts and culturally inspired collections.",
-      "label": "AI Design Concept"
+      "label": "Design Concept"
     },
     {
       "image": {
         "src": "assets/01-elephant-editorial.webp",
-        "alt": "AI design concept: ceremonial elephant with floral ornament and a miniature pavilion, in a sunlit courtyard scene",
+        "alt": "Design concept: ceremonial elephant with floral ornament and a miniature pavilion, in a sunlit courtyard scene",
         "width": 1322,
         "height": 1190
       },
@@ -32,12 +32,12 @@
       "category": "02 / MYTH & SYMBOL",
       "kicker": "South Asian-inspired / dignity & good fortune",
       "story": "An elephant adorned with a miniature pavilion and vivid floral ornament recalls ceremonial splendour. Its generous silhouette lends itself to commemorative collections and gifts celebrating prosperity and strength.",
-      "label": "AI Design Concept"
+      "label": "Design Concept"
     },
     {
       "image": {
         "src": "assets/06-golden-memory.webp",
-        "alt": "AI design concept: Ornamental bronze-toned decorative tray",
+        "alt": "Design concept: Ornamental bronze-toned decorative tray",
         "width": 1536,
         "height": 1024
       },
@@ -49,12 +49,12 @@
       "category": "03 / ART & LIVING",
       "kicker": "West African-inspired / heritage & identity",
       "story": "Rhythmic geometry, warm bronze tones and sculptural curves turn a decorative tray into an exploration of cultural memory. The concept invites new interpretations of local patterns and everyday objects.",
-      "label": "AI Design Concept"
+      "label": "Design Concept"
     },
     {
       "image": {
         "src": "assets/08-last-supper.webp",
-        "alt": "AI design concept: Decorative relief plaque inspired by classical religious art",
+        "alt": "Design concept: Decorative relief plaque inspired by classical religious art",
         "width": 1756,
         "height": 895
       },
@@ -66,12 +66,12 @@
       "category": "04 / NARRATIVE ART",
       "kicker": "Classical art / faith & fellowship",
       "story": "Inspired by the famous Renaissance composition, this relief concept translates a shared table and a moment of reflection into a decorative object. A direction for heritage, religious and museum-inspired collections.",
-      "label": "AI Design Concept"
+      "label": "Design Concept"
     },
     {
       "image": {
         "src": "assets/04-peacock.webp",
-        "alt": "AI design concept: Colourful peacock sculpture with gold-toned ornament",
+        "alt": "Design concept: Colourful peacock sculpture with gold-toned ornament",
         "width": 1448,
         "height": 1086
       },
@@ -83,12 +83,12 @@
       "category": "05 / COLLECTIBLES",
       "kicker": "Nature / splendour & confidence",
       "story": "The peacock’s sweeping fan of feathers becomes a canvas for layered blues, greens and golden outlines. A celebration of colour and the theatrical beauty of the natural world.",
-      "label": "AI Design Concept"
+      "label": "Design Concept"
     },
     {
       "image": {
         "src": "assets/05-phoenix.webp",
-        "alt": "AI design concept: Phoenix sculpture on a sunlit textile surface",
+        "alt": "Design concept: Phoenix sculpture on a sunlit textile surface",
         "width": 1310,
         "height": 1200
       },
@@ -100,14 +100,14 @@
       "category": "06 / MYTH & SYMBOL",
       "kicker": "Mythology / renewal & vitality",
       "story": "An ascending bird with flowing feathers suggests renewal and an enduring spirit. The warm colours and open silhouette offer a direction for celebratory gifts and expressive sculptural collections.",
-      "label": "AI Design Concept"
+      "label": "Design Concept"
     }
   ],
   "ideas": [
     {
       "image": {
         "src": "assets/09-world-heritage-collection.webp",
-        "alt": "AI design concept: Six design concepts inspired by monuments, myths and landscapes",
+        "alt": "Design concept: Six design concepts inspired by monuments, myths and landscapes",
         "width": 1536,
         "height": 1024
       },
@@ -117,12 +117,12 @@
       "title": "Worlds in miniature",
       "story": "Landmarks, mythology and landscapes become small objects that carry a sense of place. Explore a collection tailored to a city, museum or destination.",
       "category": "01 / Cultural heritage",
-      "label": "AI Design Concept"
+      "label": "Design Concept"
     },
     {
       "image": {
         "src": "assets/07-mountain-relief.webp",
-        "alt": "AI design concept: Mountain relief concept for destination-inspired collections",
+        "alt": "Design concept: Mountain relief concept for destination-inspired collections",
         "width": 1448,
         "height": 1086
       },
@@ -132,14 +132,14 @@
       "title": "Beyond the summit",
       "story": "Ridges, snowfields and dramatic peaks express the spirit of exploration. A landscape-inspired object can mark a journey, an achievement or a shared memory.",
       "category": "03 / Place & memory",
-      "label": "AI Design Concept"
+      "label": "Design Concept"
     }
   ],
   "finishes": [
     {
       "image": {
         "src": "assets/finish-cloisonne.webp",
-        "alt": "Cloisonné Enamel: AI illustration",
+        "alt": "Cloisonné Enamel: technique illustration",
         "width": 506,
         "height": 335
       },
@@ -148,13 +148,13 @@
       ],
       "title": "Cloisonné Enamel",
       "category": "01 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Metal partitions and colour-filled patterns."
     },
     {
       "image": {
         "src": "assets/finish-filigree.webp",
-        "alt": "Filigree & Inlay: AI illustration",
+        "alt": "Filigree & Inlay: technique illustration",
         "width": 506,
         "height": 335
       },
@@ -163,13 +163,13 @@
       ],
       "title": "Filigree & Inlay",
       "category": "02 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Decorative wirework and inlaid accents."
     },
     {
       "image": {
         "src": "assets/finish-colour-coating.webp",
-        "alt": "Colour Coating & Lacquer: AI illustration",
+        "alt": "Colour Coating & Lacquer: technique illustration",
         "width": 506,
         "height": 335
       },
@@ -178,13 +178,13 @@
       ],
       "title": "Colour Coating & Lacquer",
       "category": "03 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Colour, sheen and the transitions between coated surfaces and metal."
     },
     {
       "image": {
         "src": "assets/finish-electroplating.webp",
-        "alt": "Electroplating: AI illustration",
+        "alt": "Electroplating: technique illustration",
         "width": 506,
         "height": 336
       },
@@ -193,13 +193,13 @@
       ],
       "title": "Electroplating",
       "category": "04 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Metallic finishes with different visual tones and reflections."
     },
     {
       "image": {
         "src": "assets/finish-cnc.webp",
-        "alt": "CNC Precision Machining: AI illustration",
+        "alt": "CNC Precision Machining: technique illustration",
         "width": 506,
         "height": 336
       },
@@ -208,13 +208,13 @@
       ],
       "title": "CNC Precision Machining",
       "category": "05 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Shaped details, contours and machined surface patterns."
     },
     {
       "image": {
         "src": "assets/finish-casting.webp",
-        "alt": "Alloy Casting: AI illustration",
+        "alt": "Alloy Casting: technique illustration",
         "width": 506,
         "height": 336
       },
@@ -223,13 +223,13 @@
       ],
       "title": "Alloy Casting",
       "category": "06 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Three-dimensional forms and sculptural relief."
     },
     {
       "image": {
         "src": "assets/finish-polishing.webp",
-        "alt": "Metal Polishing: AI illustration",
+        "alt": "Metal Polishing: technique illustration",
         "width": 506,
         "height": 335
       },
@@ -238,13 +238,13 @@
       ],
       "title": "Metal Polishing",
       "category": "07 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Surface sheen and soft reflections on shaped metal."
     },
     {
       "image": {
         "src": "assets/finish-engraving.webp",
-        "alt": "Engraving & Relief: AI illustration",
+        "alt": "Engraving & Relief: technique illustration",
         "width": 506,
         "height": 335
       },
@@ -253,13 +253,13 @@
       ],
       "title": "Engraving & Relief",
       "category": "08 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Engraved lines and raised or recessed ornament."
     },
     {
       "image": {
         "src": "assets/finish-brushing.webp",
-        "alt": "Brushed Metal Finish: AI illustration",
+        "alt": "Brushed Metal Finish: technique illustration",
         "width": 506,
         "height": 335
       },
@@ -268,7 +268,7 @@
       ],
       "title": "Brushed Metal Finish",
       "category": "09 / TECHNIQUE",
-      "label": "AI illustration",
+      "label": "Technique Reference",
       "description": "Directional texture and restrained metallic reflections."
     }
   ],
