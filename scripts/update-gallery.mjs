@@ -16,9 +16,9 @@ const excludedAssets = [
   'assets/11-real-gourd-blue.webp',
   'assets/12-real-gourd-yellow.webp',
 ];
-const craftDisclaimer = 'Technique illustrations are visual references, not production photos or examples of achievable precision. Available processes and finishes are confirmed for each project.';
+const craftDisclaimer = 'Visual references; processes confirmed per project.';
 // This fingerprint covers only the nine reviewed illustrative captions and labels, not production ability.
-const reviewedCraftCopy = 'a361ecb0d00ba61ad033449f06e17b8a76ca6fcfee3d4912f6fd0cd6f63e3106';
+const reviewedCraftCopy = '21831cc55faafe254b3b686bff9527b6983b26444f1bdd38dcc1d46ff3487ccf';
 
 async function exists(asset) {
   try {
@@ -72,9 +72,9 @@ async function image(i,hero=false,eager=false){
  const hash=createHash('sha256').update(await readFile(path)).digest('hex');if(seen.has(hash))throw Error('Duplicate image: '+i.src);seen.add(hash);
  return `<img alt="${esc(publicAlt(i.alt))}" ${hero?'class="hero-landscape-image" fetchpriority="high" loading="eager"':eager?'loading="eager" decoding="async"':'loading="lazy" decoding="async"'} height="${i.height}" src="${i.src}" width="${i.width}"/>`;
 }
-const story=t=>`<p class="story">${esc(t.story)}</p>`;const kicker=t=>`<p class="story-kicker">${esc(t.kicker)}</p>`;
+const story=t=>`<p class="story">${esc(t.story)}</p>`;
 const wrap=(a,fn)=>Promise.all(a.map(fn)).then(a=>a.join('\n'));
-const region={hero:await image(g.hero,true),exhibits:await wrap(g.exhibits,async t=>`<article class="${esc(t.class.join(' '))}"><div class="art">${await image(t.image)}</div><div class="itemcopy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${kicker(t)}${story(t)}</div></article>`),ideas:await wrap(g.ideas,async t=>`<div class="idea-tile"><div class="idea-photo">${await image(t.image)}</div><span>${esc(t.category)}</span><h3>${esc(t.title)}</h3>${story(t)}</div>`),finishes:await wrap(g.finishes,async t=>`<article class="finish-card"><div class="finish-photo">${await image(t.image)}</div><div class="finish-copy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`),samples:await (async()=>{
+const region={hero:await image(g.hero,true),exhibits:await wrap(g.exhibits,async t=>`<article class="${esc(t.class.join(' '))}"><div class="art">${await image(t.image)}</div><div class="itemcopy"><small>${esc(t.category)}</small><h3>${esc(t.title)}</h3>${story(t)}</div></article>`),ideas:await wrap(g.ideas,async t=>`<div class="idea-tile"><div class="idea-photo">${await image(t.image)}</div><span>${esc(t.category)}</span><h3>${esc(t.title)}</h3>${story(t)}</div>`),finishes:await wrap(g.finishes,async t=>`<article class="finish-card"><div class="finish-photo">${await image(t.image)}</div><div class="finish-copy"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p></div></article>`),samples:await (async()=>{
  if(g.samples.length!==3)throw Error('The approved Selected Works section requires exactly three real sample photographs.');
  const [feature,detail,colour]=g.samples;
  const featureCard=`<article class="works-feature"><div class="works-image">${await image(feature.image,false,true)}</div><div class="works-feature-copy"><span class="works-category">${esc(feature.category)}</span><h3>${esc(feature.title)}</h3><p>${esc(feature.description)}</p></div></article>`;
