@@ -83,3 +83,20 @@ header.sunlight-header{position:sticky;top:0;background:#073d75f5;color:#fff;bor
     width:calc((100% - 20px) / 2);
   }
 }
+
+
+/* FORMVOYA market pathways: strategic positioning update, 10 Dec 2026. */
+.market-section{margin-top:48px;padding-top:42px;border-top:1px solid #cfd4d4}
+.market-section>.heading{margin-bottom:26px}
+.market-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.market-card{min-width:0;min-height:270px;display:flex;flex-direction:column;padding:24px 22px 22px;border:1px solid #d7d9d6;border-radius:14px;background:linear-gradient(145deg,#f7f3ec,#e9e6df);color:#26313a}
+.market-card:nth-child(2){background:linear-gradient(145deg,#e9edf0,#dce4e8)}
+.market-card:nth-child(3){background:linear-gradient(145deg,#f0ece6,#e3d9cd)}
+.market-card:nth-child(4){background:linear-gradient(145deg,#edf0e9,#dce4da)}
+.market-card .market-index{font-size:10px;letter-spacing:.13em;font-weight:650;color:#5b6469}
+.market-card h3{font-size:clamp(21px,1.9vw,28px);line-height:1.12;letter-spacing:-.04em;margin:23px 0 12px}
+.market-card p{font-size:13px;line-height:1.62;color:#4f5a60}
+.market-card a{margin-top:auto;padding-top:20px;font-size:12px;font-weight:650;color:#245875;text-decoration:underline;text-underline-offset:4px}
+.market-expansion{max-width:100ch;margin-top:22px;font-size:13px;line-height:1.65;color:#5b6069}
+@media(max-width:1000px){.market-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.market-section{margin-top:34px;padding-top:30px}.market-grid{grid-template-columns:1fr;gap:10px}.market-card{min-height:0;padding:22px}.market-card h3{margin-top:16px}.market-expansion{font-size:12px}.concept-heading{display:block}.concept-heading p{margin-top:15px}}
